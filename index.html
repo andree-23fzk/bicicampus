@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BiciCampus</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- CABECERA -->
+  <header class="cabecera">
+    <div class="cabecera__interior">
+      <a class="logo" href="#inicio">🚲 BiciCampus</a>
+      <button class="menu-btn" type="button" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- 1. DISPONIBILIDAD -->
+    <section id="inicio">
+      <h2 class="titulo">Disponibilidad de bicicletas</h2>
+
+      <label for="estacion">Filtrar por estación:</label>
+      <select id="estacion">
+        <option>Todas las estaciones</option>
+        <option>Estación Central</option>
+        <option>Campus Norte</option>
+        <option>Pabellón Ingeniería</option>
+      </select>
+
+      <article class="tarjeta">
+        <div class="tarjeta__icono">🚲</div>
+        <div class="tarjeta__info">
+          <h3>BICI-04</h3>
+          <p><strong>Estación:</strong> Estación Central</p>
+          <p><strong>Estado:</strong> <span class="etiqueta etiqueta--ok">Disponible</span></p>
+        </div>
+        <a class="boton boton--chico" href="#reservar">Reservar</a>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta__icono">🚲</div>
+        <div class="tarjeta__info">
+          <h3>BICI-07</h3>
+          <p><strong>Estación:</strong> Campus Norte</p>
+          <p><strong>Estado:</strong> <span class="etiqueta etiqueta--ok">Disponible</span></p>
+        </div>
+        <a class="boton boton--chico" href="#reservar">Reservar</a>
+      </article>
+
+      <article class="tarjeta">
+        <div class="tarjeta__icono">🚲</div>
+        <div class="tarjeta__info">
+          <h3>BICI-12</h3>
+          <p><strong>Estación:</strong> Pabellón Ingeniería</p>
+          <p><strong>Estado:</strong> <span class="etiqueta etiqueta--no">No disponible</span></p>
+        </div>
+        <span class="boton boton--chico boton--inactivo">No disponible</span>
+      </article>
+    </section>
+
+    <hr>
+
+    <!-- 2. RESERVA -->
+    <section id="reservar">
+      <h2 class="titulo">Reservar bicicleta</h2>
+
+      <div class="resumen">
+        <p><strong>Bicicleta seleccionada:</strong> BICI-04</p>
+        <p><strong>Estación:</strong> Estación Central · <span class="etiqueta etiqueta--ok">Disponible</span></p>
+      </div>
+
+      <form>
+        <label for="codigo">Código de estudiante</label>
+        <input id="codigo" type="text" placeholder="Ej. u20241a234" required>
+
+        <label for="hora">Hora de inicio</label>
+        <input id="hora" type="time" value="14:30" required>
+
+        <label for="duracion">Duración (máx. 2 h)</label>
+        <select id="duracion">
+          <option>1 hora</option>
+          <option>1 hora 30 min</option>
+          <option selected>2 horas (máximo)</option>
+        </select>
+
+        <button class="boton boton--ancho" type="submit">Confirmar reserva</button>
+        <a class="enlace-cancelar" href="#inicio">Cancelar</a>
+      </form>
+
+      <div class="mensaje mensaje--ok">
+        <p><strong>✓ Reserva confirmada</strong></p>
+        <p>Tu bicicleta BICI-04 ha sido reservada. Revisa los detalles en "Mis reservas".</p>
+      </div>
+    </section>
+
+    <hr>
+
+    <!-- 3. MIS RESERVAS -->
+    <section id="mis-reservas">
+      <h2 class="titulo">Mis reservas</h2>
+
+      <article class="tarjeta">
+        <div class="tarjeta__info">
+          <h3>🚲 BICI-04</h3>
+          <p><strong>Estación:</strong> Estación Central</p>
+          <p><strong>Hora límite:</strong> Hasta 16:30</p>
+        </div>
+        <button class="boton boton--chico boton--peligro" type="button">Cancelar</button>
+      </article>
+
+      <p class="vacio">Aún no tienes reservas</p>
+    </section>
+
+    <hr>
+
+    <!-- 4. REPORTAR (opcional) -->
+    <section id="reportar">
+      <h2 class="titulo">Reportar bicicleta dañada</h2>
+      <form>
+        <label for="bici-dañada">Código de la bicicleta</label>
+        <input id="bici-dañada" type="text" placeholder="Ej. BICI-12" required>
+
+        <label for="detalle">¿Qué problema tiene?</label>
+        <textarea id="detalle" rows="3" placeholder="Describe el daño"></textarea>
+
+        <button class="boton boton--ancho" type="submit">Enviar reporte</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- BARRA INFERIOR -->
+  <nav class="barra-inferior">
+    <a href="#inicio">🏠 Inicio</a>
+    <a href="#mis-reservas">📋 Mis reservas</a>
+    <a href="#reportar">⚠️ Reportar</a>
+  </nav>
+
+</body>
+</html>
